@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import express from 'express';
-import passport from 'passport';
 import db from './config/connection.js';
 import cors from "cors"
 import userRoutes from './routes/userRoutes.js';
@@ -12,7 +11,7 @@ const PORT = process.env.PORT || 3001;
 app.use(express.json());
 app.use(cors())
 app.use('/api/users', userRoutes);
-app.use('/api/projects', journeyRoutes);
+app.use('/api/journey', journeyRoutes);
 app.use('/api', tinyActionRoutes);
 
 db.once('open', () => {
