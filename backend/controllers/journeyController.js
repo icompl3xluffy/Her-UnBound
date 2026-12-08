@@ -34,7 +34,7 @@ export const  createJourney = async (req, res) => {
 };
 
 // GET all
-export const getjourneys = async (req, res) => {
+export const getJourneys = async (req, res) => {
   try {
     const journeys = await journey.find({ owner: req.user.id }).sort({ createdAt: -1 });
     res.json(journeys);
