@@ -1,73 +1,91 @@
-// import TinyAction from '../models/TinyAction.js';
-// import Journey from '../models/Journey.js';
-
-// //Post
-// router.post('/', async (req, res) => {
-//   try {
-//     const project = await Project.create({
-//       name: req.body.name,
-//       description: req.body.description,
-//       user: req.user._id,
-//     });
-//     res.status(201).json(project);
-//   } catch (err) {
-//     res.status(400).json({ message: err.message });
-//   }
-// }); 
+import TinyAction from '../models/TinyAction.js';
+import Journey from '../models/Journey.js';
 
 
-// //GET
-// router.get('/', async (req, res) => {
-//   try {
-//     const projects = await Project.find({ user: req.user._id });
-//     res.json(projects);
-//   } catch (err) {
-//     res.status(500).json({ message: err.message });
-//   }
-// });
+async function getOwnedJourney(journeyId, userId, res){
+  
+  const journey =await Journey.findById(journeyId);
+  if (!journey) {
+    res.status(404).json({ message: 'Journey not found.' });
+    return null;
+  }
+  if (journey.owner.toString() !== userId) {
+    res.status(403).json({ message: 'Not your Journey' });
+    return null;
+  }
+  return journey;
+}
 
-// router.get('/:id', async (req, res) => {
-//   try {
-//     const project = await Project.findById(req.params.id);
-//     if (!project) return res.status(404).json({ message: 'Project not found.' });
-//     if (project.user.toString() !== req.user._id) {
-//       return res.status(403).json({ message: 'Not your project!' });
-//     }
-//     res.json(project);
-//   } catch (err) {
-//     res.status(400).json({ message: err.message });
-//   }
-// });
+//Post 
+export const  createJourney = async (req, res) => {
+   
+  try {
+    const {name, description, category} =req.body
+    const journey = await journey.create({
+      name,
+      description,
+      category,
+      owner: req.user._id,
+    });
+    res.status(201).json(journey);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
 
-// // PUT/ updating projects by ID
-// router.put('/:id', async (req, res) => {
-//   try {
-//     const project = await Project.findById(req.params.id);
-//     if (!project) return res.status(404).json({ message: 'Project not found.' });
-//     if (project.user.toString() !== req.user._id) {
-//       return res.status(403).json({ message: 'Not your project!' });
-//     }
-//     if (req.body.name !== undefined) project.name = req.body.name;
-//     if (req.body.description !== undefined) project.description = req.body.description;
-//     await project.save();
-//     res.json(project);
-//   } catch (err) {
-//     res.status(400).json({ message: err.message });
-//   }
-// });
+// GET all
+export const getjourneys = async (req, res) => {
+  try {
+    const journeys = await journey.find({ owner: req.user.id }).sort({ createdAt: -1 });
+    res.json(journeys);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+// GET one 
+export const getJourney = async (req, res) => {
+  try {
+    const journey = await getOwnedJourney(req.params.id, req.user._id, res);
+    if (!journey) return;
+    res.json(journey);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
 
-// // deleting projects by Id
-// router.delete('/:id', async (req, res) => {
-//   try {
-//     const project = await Project.findById(req.params.id);
-//     if (!project) return res.status(404).json({ message: 'Project not found.' });
-//     if (project.user.toString() !== req.user._id) {
-//       return res.status(403).json({ message: 'Not your project!' });
-//     }
-//     await Task.deleteMany({ project: project._id }); // clean up its tasks too
-//     await project.deleteOne();
-//     res.json({ message: 'Project deleted.' });
-//   } catch (err) {
-//     res.status(400).json({ message: err.message });
-//   }
-// });
+// PUT 
+export const  updateJourney = async (req, res) => {
+  try {
+    
+    const journey = await getOwnedJourney(req.params.id, req.user._id, res);
+    if (!journey) return;
+
+    const { name, description, category } = req.body;
+    if (req.body.name!== undefined) journey.name= req.body.title;
+    if (req.body.description !== undefined) journey.description = req.body.description;
+    if (req.body.category !== undefined) journey.category = req.body.category;
+    
+
+    await journey.save();
+    res.json(journey);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+
+// deleting 
+export const  deleteJourney = async (req, res) => {
+  try {
+
+    const journey = await getOwnedJourney(req.params.id, req.user._id, res);
+    if (!journey) return;
+
+    await TinyAction.deleteMany({ journey: journey._id });
+    await journey.deleteOne();
+
+  
+    res.json({ message: 'Journey Deleted.' });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};

@@ -5,7 +5,7 @@ const tinyActionSchema = new Schema({
     description: {type: String, trim: true, maxlength:500},
     mode:{ type: String, enum: ['Cloud', 'DayDream', 'Main-Character', 'Hermit']},
     status:{type: String,enum: ['Someday', 'Blooming', 'Bloomed'], default: 'Someday' },
-    journey:{type: Schema.Types.ObjectId, ref: 'Journey', required: true},
+    journey:{type: Schema.Types.ObjectId, ref: 'Journey'},
     owner: {  type: Schema.Types.ObjectId, ref: 'User', required: true }
 },
 { timestamps: true }

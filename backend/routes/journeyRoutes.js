@@ -1,19 +1,20 @@
-// import { Router } from 'express';
+import { Router } from 'express';
+import { authMiddleware } from '../utils/auth.js';
+import {
+  getJourneys,
+  getJourney,
+  createJourney,
+  updateJourney,
+  deleteJourney,
+} from '../controllers/journeyController.js';
 
-// import { authMiddleware } from '../../utils/auth.js';
-// import {
-//   getActions,
-//   createAction,
-//   updateAction,
-//   deleteAction,
-// } from '../controllers/journeyController.js';
-// const router = Router();
-// router.use(authMiddleware); 
+const router = Router();
+router.use(authMiddleware);
 
-// router.get('/journeys/:journeyId/actions', getActions);
-// router.post('/journeys/:journeyId/actions', createAction);
-// router.put('/journeys/:journeyId/actions/:id', updateAction);
-// router.delete('/journeys/:journeyId/actions/:id', deleteAction);
+router.get('/', getJourneys);
+router.post('/', createJourney);
+router.get('/:id', getJourney);
+router.put('/:id', updateJourney);
+router.delete('/:id', deleteJourney);
 
-
-// export default router;
+export default router;

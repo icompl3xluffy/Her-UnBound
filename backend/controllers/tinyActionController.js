@@ -1,6 +1,10 @@
 import TinyAction from '../models/TinyAction.js';
 import Journey from '../models/Journey.js';
 
+// ther are 2 setd of each crud. one set are tinyActions created
+// withthe journey 
+// and the other is just tinyAction created as a stand 
+// along based on mood. 
 
 async function getOwnedJourney(journeyId, userId, res){
   
@@ -16,7 +20,7 @@ async function getOwnedJourney(journeyId, userId, res){
   return journey;
 }
 
-//Post 
+//Post w/ journey
 export const  createAction = async (req, res) => {
    
   try {
@@ -37,7 +41,24 @@ export const  createAction = async (req, res) => {
   }
 };
 
-// GET 
+// POST tinyAction Standalone
+export const createMyAction = async (req, res) => {
+  try {
+    const { title, description, mode } = req.body;
+    const action = await TinyAction.create({
+      title,
+      description,
+      mode,
+      owner: req.user._id,
+    });
+    res.status(201).json(action);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+
+
+// GET  w/ journey
 export const getActions = async (req, res) => {
   try {
     const journey = await getOwnedJourney(req.params.journeyId, req.user._id, res);
@@ -50,7 +71,19 @@ export const getActions = async (req, res) => {
   }
 };
 
-// PUT 
+
+// GET ( standAlong: tiny task only based on mood)
+export const getMyActions = async (req, res) => {
+  try {
+    const actions = await TinyAction.find({ owner: req.user._id, journey: null }).sort({ createdAt: -1 });
+    res.json(actions);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+
+// PUT w/ journey
 export const  updateAction = async (req, res) => {
   try {
     
@@ -73,7 +106,27 @@ export const  updateAction = async (req, res) => {
   }
 };
 
-// deleting 
+
+// PUT tineyAction stand alone
+export const updateMyAction = async (req, res) => {
+  try {
+    const action = await TinyAction.findOne({ _id: req.params.id, owner: req.user._id, journey: null });
+    if (!action) return res.status(404).json({ message: 'Action not found.' });
+
+    const { title, description, mode, status } = req.body;
+    if (title !== undefined) action.title = title;
+    if (description !== undefined) action.description = description;
+    if (mode !== undefined) action.mode = mode;
+    if (status !== undefined) action.status = status;
+
+    await action.save();
+    res.json(action);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+
+// deleting w/ journey
 export const  deleteAction = async (req, res) => {
   try {
 
@@ -90,3 +143,15 @@ export const  deleteAction = async (req, res) => {
   }
 };
 
+
+// DELETE
+export const deleteMyAction = async (req, res) => {
+  try {
+    const action = await TinyAction.findOneAndDelete({ _id: req.params.id, owner: req.user._id, journey: null });
+    if (!action) return res.status(404).json({ message: 'Action not found.' });
+
+    res.json({ message: 'Action deleted.' });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};

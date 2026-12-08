@@ -15,8 +15,9 @@ app.use(express.json());
 app.use(cors())
 app.use('/api/users', userRoutes);
 app.use('/api/journeys', journeyRoutes);
-app.use('/api', tinyActionRoutes);
 app.use('/api/journal',journalRoutes);
+app.use('/api', tinyActionRoutes);
+
 
 db.once('open', () => {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
