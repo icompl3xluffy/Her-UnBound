@@ -8,7 +8,7 @@ export default function Navbar() {
   return (
     <nav className="sidebar">
       <div className="sidebar-links">
-        {/* "end" keeps Home from lighting up on every page */}
+        
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/about">About</NavLink>
         <NavLink to="/dream-vault">Dream Vault</NavLink>
