@@ -2,17 +2,21 @@ export default function About() {
   return (
     <main>
       <h2>About HER, UNBOUND.</h2>
-      {/* TODO: write your own story here */}
+    
       <h3>Feeding Your Growth #SoftPowerMove</h3>
       <p>A softer kind of becoming. Reflect. Rest. Dream. Grow.</p>
-      <p>This is not a ToDo list. They add pressure and time constrainrs. As a Black Women with ADHD, depressioon and Axiety I know how the world is comming. 
-        I understand the procrastination, feeling overwhelmed and pressure, & distracted.
-        I know what its like to OverThink and Can't get up all at the same time.  
+      <br></br>
+      <p>This is not a ToDo list. They add pressure and time constraints. 
+        As a Black  Caribbean Women battling ADHD, Depressioon and Anxiety I 
+        know how the world is coming. 
+        I understand the procrastination, feeling overwhelmed, pressured, & distracted.
+        I know what it's like to OverThink and Can't get up all at the same time.  
         So THIS IS NOT A TODO LIST!</p>
-        <p> These are the QUIET VICTORIES!  The "I got up out of bed" wins.  
+        <br></br>
+        <p> These are the QUIET VICTORIES! The "I got up out of bed" wins.  
             You get through what you get through & you give yourself grace, 
-            a pat on the back & and a hug or your achievement.
-            <span>YES, GETTING UP OUT OF BED IS AN ACHIEVEMENT!!!!!!!!!</span>
+            a pat on the back, & and a hug for your achievements. #SelfLove. 
+             <p> YES, GETTING UP OUT OF BED IS AN ACHIEVEMENT!!!!!!!!!</p>
             A WIN IS A WIN!!!
         </p>
     </main>

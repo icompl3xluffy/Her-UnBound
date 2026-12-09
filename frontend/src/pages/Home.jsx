@@ -5,8 +5,8 @@ export default function Home(){
     const {user} =useAuth();
 
     return(
-        <main>
-            <p className ="welcome"> Welcom back, {user.username}</p>
+        <main className="home">
+            <p className ="welcome"> Welcom Back, {user.username}</p>
 
             <p className="intro"> This is your space to slow down, soften, and become. 
             Take what you need. You are worthy, just as you are. You don't have to earn rest, 
@@ -20,7 +20,7 @@ export default function Home(){
             <div className="home-boxes">
                 <Link to="/dream-vault" className="home-box vault">
                 <h2>Dream Vault</h2>
-                <h3>Set your intentions, take tiny actions, and make your soft power moves.</h3>
+                <h4> Soft power moves.</h4>
                 <p>Your Dream Vault is a safe place for the dreams you're still growing into. 
                     Write down your goals, wishes, and the big things you're 
                     almost scared to say out loud. Nothing here is too big or too small. 

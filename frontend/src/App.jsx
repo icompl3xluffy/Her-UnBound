@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Home from './pages/Home';
+import About from './pages/About';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
@@ -24,14 +26,12 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/journeys/:id" element={<ProtectedRoute><JourneyDetails /></ProtectedRoute>} />
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-        }
-        />
+        {/* Home: the landing page with the 3 boxes */}
+        <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+
+        <Route path="/about" element={<ProtectedRoute><About /></ProtectedRoute>} />
+
+        <Route path="/dream-vault" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       </Routes>
     </div>
   </div>
