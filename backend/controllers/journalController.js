@@ -1,4 +1,4 @@
-import Journal from '../models/journal.js';
+import Journal from '../models/Journal.js';
 
 // Finds one entry and checks it's hers
 async function getOwnedEntry(entryId, userId, res) {
