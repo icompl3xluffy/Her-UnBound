@@ -6,7 +6,7 @@ export default function Home(){
 
     return(
         <main className="home">
-            <p className ="welcome"> Welcom Back, {user.username}</p>
+            <p className ="welcome"> Welcome Back, {user.username} !!</p>
 
             <p className="intro"> This is your space to slow down, soften, and become. 
             Take what you need. You are worthy, just as you are. You don't have to earn rest, 

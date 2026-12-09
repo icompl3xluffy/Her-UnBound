@@ -3,7 +3,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
 import About from './pages/About';
-import Dashboard from './pages/Dashboard';
+import DreamVault from './pages/DreamVault';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -31,7 +31,7 @@ export default function App() {
 
         <Route path="/about" element={<ProtectedRoute><About /></ProtectedRoute>} />
 
-        <Route path="/dream-vault" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/dream-vault" element={<ProtectedRoute><DreamVault /></ProtectedRoute>} />
       </Routes>
     </div>
   </div>
