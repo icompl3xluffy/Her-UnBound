@@ -28,8 +28,11 @@ export default function Login(){
         
 
     return(
-        <main classname="auth-page">
-            <h1>Welcome Back!!</h1>
+        <main className="auth-page">
+            <h1>Welcome Back Love!!</h1>
+            <h2>"Come As You Are ~ Leave UnBound"</h2>
+
+            <h3>Login</h3>
 
             <form className="auth-form" onSubmit={handleSubmit}>
         <label htmlFor="email">Email</label>

@@ -29,7 +29,7 @@ export default function Register() {
   return (
     <main className="auth-page">
       <h1>Working On MySelf, For MySelf</h1>
-      <h2>A safe space to <span>PICK</span>  you first, <span>BUILD</span> you First and<span>LOVE</span>You First</h2>
+      <h2>A Safe Space to <span>PICK</span>  You First, <span>BUILD</span> You First and <span>LOVE</span> You First</h2>
       <h3>Create An Account</h3>
 
       <form className="auth-form" onSubmit={handleSubmit}>
@@ -66,10 +66,11 @@ export default function Register() {
           {submitting ? 'Creating account...' : 'Create account'}
         </button>
       </form>
-        <h3>I'm Already HER</h3>
-      <p>
-        Step Back Into Your power!<Link to="/login">Log in</Link>
-      </p>
+        
+        <h2>I AM Already HER</h2>
+        <h3>Step Back Into Your power!</h3>
+         <Link to="/login">Log in</Link>
+      
     </main>
   );
 }
