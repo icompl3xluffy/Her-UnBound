@@ -10,8 +10,10 @@ export default function JourneyForm({ journey, onCreated }) {
   const [name, setName] = useState(journey?.name || '');
   const [description, setDescription] = useState(journey?.description || '');
   const [category, setCategory] = useState(journey?.category || Categories[0]);
+  const [status, setStatus] = useState(journey?.status || 'Someday');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +22,7 @@ export default function JourneyForm({ journey, onCreated }) {
     try {
       await apiRequest(editing ? `/api/journeys/${journey._id}` : '/api/journeys', {
         method: editing ? 'PUT' : 'POST',
-        body: { name, description, category },
+        body: { name, description, category, ...(editing && { status }) },
         token,
       });
       if (!editing) {
@@ -49,6 +51,16 @@ export default function JourneyForm({ journey, onCreated }) {
           <option key={c} value={c}>{c}</option>
         ))}
       </select>
+      {editing && (
+      <>
+        <label htmlFor="status">Status</label>
+        <select id="status" value={status} onChange={(e) => setStatus(e.target.value)}>
+          {['Someday', 'Blooming', 'Bloomed'].map((s) => (
+            <option key={s} value={s}>{s}</option>
+            ))}
+        </select>
+      </>
+    )}
 
       {error && <p role="alert">{error}</p>}
       <button type="submit" disabled={saving}>

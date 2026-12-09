@@ -20,7 +20,7 @@ export default function DreamVault() {
       <ModePicker journeys={journeys.data || []} onSaved={today.refetch} />
 
       {/* ---- Soft Power Moves (your Journeys) ---- */}
-      <section>
+      <section className="power-moves">
         <h2>Soft Power Moves</h2>
         <button onClick={() => setShowForm(!showForm)}>
           {showForm ? 'Close' : 'Add a power move'}

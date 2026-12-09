@@ -1,4 +1,4 @@
 
-const categories=['Identity', 'Confidence', 'Boundaries', 'Healing', 'Rest']
+const categories=['Identity', 'Confidence', 'Boundaries', 'Dreams', 'Healing', 'Rest']
 
 export default categories

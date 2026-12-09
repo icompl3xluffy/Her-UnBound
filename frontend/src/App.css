@@ -203,3 +203,66 @@ body { font-family: 'Montserrat', system-ui, sans-serif; }
 h1, h2, h3, h4, .quote { font-family: 'Bodoni Moda', Georgia, serif; } 
 button, input, textarea, select { font-family: inherit; }
 .sidebar a { font-size: 0.9rem; } 
+
+/* ---------- dream vault ---------- */
+.vault-welcome { font-size: 1.1rem; font-weight: 400; color: var(--blush); margin-top: 0; }
+.status {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: var(--blush);
+  margin-left: 8px;
+}
+
+/* ---------- mood picker spacing ---------- */
+.mode-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* wraps on small screens */
+  gap: 25px;       /* space between the mood buttons, make it bigger for more space */
+  margin: 16px 0;
+}
+.mode-buttons button { margin: 0; padding: 10px 22px; }
+
+/* the box that pops up after clicking a mood */
+.suggestion {
+  
+  max-width: 420px;   /* narrower box */
+  padding: 14px;      /* less padding inside */
+  margin-top: 8px;
+}
+.suggestion .quote { font-size: 1.05rem; }
+.suggestion p { font-size: 0.9rem; }
+.suggestion input,
+.suggestion select { padding: 7px; font-size: 0.85rem; }
+/* ---------- center the mood picker ---------- */
+.mode-picker { text-align: center; }
+.mode-buttons { justify-content: center; } /* centers the buttons row */
+.suggestion {
+  margin-left: auto;   /* centers the box itself */
+  margin-right: auto;
+  text-align: center;  /* centers the text inside it */
+}
+.suggestion input,
+.suggestion select { text-align: center; }
+
+/* ---------- smaller cards and form ---------- */
+.action-card {
+  max-width: 380px; /* cards no longer stretch across the page */
+  padding: 12px 14px;
+}
+.action-card h4 { font-size: 1rem; }
+
+/* the "Add a power move" form on Dream Vault */
+.vault-page form {
+  max-width: 360px;
+  padding: 25px;
+  gap: 6px;
+}
+.vault-page form input,
+.vault-page form textarea,
+.vault-page form select { padding: 7px; font-size: 0.85rem; }
+.vault-page form textarea { min-height: 60px; }
+

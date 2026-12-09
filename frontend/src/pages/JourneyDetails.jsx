@@ -20,7 +20,7 @@ export default function JourneyDetails() {
 
   const deleteJourney = async () => {
     await apiRequest(`/api/journeys/${id}`, { method: 'DELETE', token });
-    navigate('/');
+    navigate('/dream-vault');
   };
 
   if (journey.loading) return <p>Loading...</p>;
@@ -29,7 +29,7 @@ export default function JourneyDetails() {
 
   return (
     <main>
-      <Link to="/">← Back</Link>
+      <Link to="/dream-vault">← Back to Dream Vault</Link>
 
       <h1>{journey.data.name}</h1>
       <p>{journey.data.category}</p>
