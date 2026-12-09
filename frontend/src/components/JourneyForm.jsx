@@ -3,11 +3,12 @@ import { apiRequest } from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import Categories from '../utils/categories';
 
-export default function JourneyForm({onCreated}) {
-    const { token } = useAuth();
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [category, setCategory] = useState(Categories[0]);
+export default function JourneyForm({journey, onCreated}) {
+  const { token } = useAuth();
+  const editing = Boolean(journey);
+  const [name, setName] = useState(journey?.name ||'');
+  const [description, setDescription] = useState(journey?.description || '');
+  const [category, setCategory] = useState(journey?.category || Categories[0]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
