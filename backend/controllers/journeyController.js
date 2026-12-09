@@ -64,7 +64,7 @@ export const  updateJourney = async (req, res) => {
     if (req.body.name!== undefined) journey.name= req.body.name;
     if (req.body.description !== undefined) journey.description = req.body.description;
     if (req.body.category !== undefined) journey.category = req.body.category;
-    
+    if (req.body.status !== undefined) journey.status = req.body.status;
 
     await journey.save();
     res.json(journey);

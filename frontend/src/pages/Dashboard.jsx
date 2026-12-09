@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import useFetch from '../hooks/useFetch';
 import JourneyCard from '../components/JourneyCard';
-import JourneyForm from './components/JourneyForm'
+import JourneyForm from '../components/JourneyForm'
 
 export default function Dashboard() {
   const { user, logout } = useAuth();

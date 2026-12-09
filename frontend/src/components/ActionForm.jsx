@@ -7,8 +7,7 @@ const modes = ['Cloud', 'DayDream', 'Main-Character', 'Hermit'];
 export default function ActionForm({ journeyId, onCreated }) {
   const { token } = useAuth();
   const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [mode, setMode] = useState('');
+  const [mode, setMode] = useState(modes[0]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -19,12 +18,10 @@ export default function ActionForm({ journeyId, onCreated }) {
     try {
       await apiRequest(`/api/journeys/${journeyId}/actions`, {
         method: 'POST',
-        body: { title, description, mode: mode || undefined },
+        body: { title, mode },
         token,
       });
       setTitle('');
-      setDescription('');
-      setMode('');
       onCreated();
     } catch (err) {
       setError(err.message);
@@ -34,35 +31,19 @@ export default function ActionForm({ journeyId, onCreated }) {
   };
 
   return (
-    <form className="action-form" onSubmit={handleSubmit}>
-      <label htmlFor="action-title">Tiny Action</label>
-      <input
-        id="action-title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        required
-      />
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="action-title">Tiny action</label>
+      <input id="action-title" value={title} onChange={(e) => setTitle(e.target.value)} required />
 
-      <label htmlFor="action-description">Details (optional)</label>
-      <textarea
-        id="action-description"
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-      />
-
-      <label htmlFor="action-mode">Mode (optional)</label>
+      <label htmlFor="action-mode">Mode</label>
       <select id="action-mode" value={mode} onChange={(e) => setMode(e.target.value)}>
-        <option value="">No mode</option>
         {modes.map((m) => (
           <option key={m} value={m}>{m}</option>
         ))}
       </select>
 
-      {error && <p className="error" role="alert">{error}</p>}
-
-      <button type="submit" disabled={saving}>
-        {saving ? 'Saving...' : 'Add action'}
-      </button>
+      {error && <p role="alert">{error}</p>}
+      <button type="submit" disabled={saving}>{saving ? 'Adding...' : 'Add action'}</button>
     </form>
   );
 }

@@ -21,8 +21,6 @@ const load = useCallback(async()=>{
     }
 
 
-
-
     }, [path,token]);
     useEffect(()=>{
         if (path) load();

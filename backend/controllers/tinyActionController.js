@@ -1,7 +1,7 @@
 import TinyAction from '../models/TinyAction.js';
 import Journey from '../models/Journey.js';
 
-// ther are 2 setd of each crud. one set are tinyActions created
+// ther are 2 sets of each crud. one set are tinyActions created
 // withthe journey 
 // and the other is just tinyAction created as a stand 
 // along based on mood. 
@@ -153,5 +153,16 @@ export const deleteMyAction = async (req, res) => {
     res.json({ message: 'Action deleted.' });
   } catch (err) {
     res.status(400).json({ message: err.message });
+  }
+};
+
+// GET /api/bloom -> all of THIS user's Bloomed journeys and tiny actions
+export const getBloomed = async (req, res) => {
+  try {
+    const journeys = await Journey.find({ owner: req.user._id, status: 'Bloomed' });
+    const actions = await TinyAction.find({ owner: req.user._id, status: 'Bloomed' });
+    res.json({ journeys, actions });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
   }
 };

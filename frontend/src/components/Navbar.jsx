@@ -6,12 +6,16 @@ export default function Navbar() {
   if (!user) return null;
 
   return (
-    <nav className="navbar">
-      <span className="brand">HER, UNBOUND.</span>
-      <NavLink to="/">Home</NavLink>
-      <NavLink to="/journal">Journal</NavLink>
-      <span>{user.username}</span>
-      <button onClick={logout}>Log out</button>
+    <nav className="sidebar">
+      <div className="sidebar-links">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/journal">Journal</NavLink>
+      </div>
+
+      <div className="sidebar-user">
+        <span>{user.username}</span>
+        <button onClick={logout}>Log out</button>
+      </div>
     </nav>
   );
 }
