@@ -5,6 +5,7 @@ export const API_URL = import.meta.env.VITE_API_URL;
 export async function apiRequest(path,{method='GET', body, token}={}){
     const res = await fetch(`${API_URL}${path}`,{
         method,
+        cache: 'no-store', 
         headers:{
             'Content-Type' : 'application/json',
             ...(token && { Authorization: `Bearer ${token}` }),
