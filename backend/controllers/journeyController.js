@@ -21,7 +21,7 @@ export const  createJourney = async (req, res) => {
    
   try {
     const {name, description, category} =req.body
-    const journey = await journey.create({
+    const journey = await Journey.create({
       name,
       description,
       category,
@@ -36,7 +36,7 @@ export const  createJourney = async (req, res) => {
 // GET all
 export const getJourneys = async (req, res) => {
   try {
-    const journeys = await journey.find({ owner: req.user.id }).sort({ createdAt: -1 });
+    const journeys = await Journey.find({ owner: req.user._id }).sort({ createdAt: -1 });
     res.json(journeys);
   } catch (err) {
     res.status(400).json({ message: err.message });
@@ -61,7 +61,7 @@ export const  updateJourney = async (req, res) => {
     if (!journey) return;
 
     const { name, description, category } = req.body;
-    if (req.body.name!== undefined) journey.name= req.body.title;
+    if (req.body.name!== undefined) journey.name= req.body.name;
     if (req.body.description !== undefined) journey.description = req.body.description;
     if (req.body.category !== undefined) journey.category = req.body.category;
     
