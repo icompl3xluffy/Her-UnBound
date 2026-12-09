@@ -58,7 +58,7 @@ export default function Login(){
       </form>
 
       <p>
-        New here? <Link to="/register">Create an account</Link>
+        Grow with Us <Link to="/register">Create an account</Link>
       </p>
     </main>
   );
