@@ -12,5 +12,26 @@ export default function JournalForm({ entry, onSaved }) {
   const [category, setCategory] = useState(entry?.category || journalCategories[0]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-);
-}
+
+  const handleSubmit =async(e)=>{
+    e.preventdefault()
+    setError("")
+    setSaving(true);
+    try {
+        await apiRequest(editing ? `/api/journal/$entry._id}`: '/api/journal',{
+            method: editing ?'PUT' : 'POST',
+            body:{caption, content, category},
+            token
+        });
+         if (!editing) {
+            setCaption ('')
+            setContent ('')
+         }
+         onSaved();
+    }
+    catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
